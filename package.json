@@ -1,0 +1,55 @@
+{
+  "name": "feishu-daily-report-bot",
+  "version": "1.0.0",
+  "description": "飞书日报机器人 - 自动生成和发送日报",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/ tests/",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\"",
+    "deploy:check": "node scripts/deploy-check.js",
+    "deploy:vercel": "vercel --prod",
+    "deploy:netlify": "netlify deploy --prod",
+    "backup": "node scripts/backup.js",
+    "health": "node scripts/health-check.js",
+    "logs": "node scripts/log-analyzer.js"
+  },
+  "keywords": [
+    "feishu",
+    "bot",
+    "daily-report",
+    "automation",
+    "monitoring"
+  ],
+  "author": "OpenClaw Team",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "express": "^4.18.2",
+    "node-cron": "^3.0.3",
+    "winston": "^3.11.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.1",
+    "eslint": "^8.53.0",
+    "prettier": "^3.0.3",
+    "supertest": "^6.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/feishu-daily-report-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/feishu-daily-report-bot/issues"
+  },
+  "homepage": "https://github.com/yourusername/feishu-daily-report-bot#readme"
+}

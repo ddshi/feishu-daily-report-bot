@@ -1,0 +1,156 @@
+name: Daily Backup
+
+on:
+  schedule:
+    - cron: '0 3 * * *'  # 每天凌晨3点自动备份
+  workflow_dispatch:  # 手动触发
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
+    
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    
+    - name: Install dependencies
+      run: |
+        if [ -f "requirements.txt" ]; then
+          pip install -r requirements.txt
+        else
+          echo "No requirements.txt found"
+        fi
+    
+    - name: Create backup directory
+      run: |
+        mkdir -p backup
+        echo "Backup directory created"
+    
+    - name: Backup configuration files
+      run: |
+        echo "Backing up configuration files..."
+        timestamp=$(date +%Y%m%d-%H%M%S)
+        
+        # 备份配置文件
+        if [ -d "config" ]; then
+          tar -czf backup/config-$timestamp.tar.gz config/
+          echo "✅ Config files backed up"
+        else
+          echo "⚠️ No config directory found"
+        fi
+        
+        # 备份环境变量模板
+        if [ -f ".env.example" ]; then
+          cp .env.example backup/.env.example-$timestamp
+          echo "✅ Env template backed up"
+        fi
+        
+        # 备份文档
+        if [ -d "docs" ]; then
+          tar -czf backup/docs-$timestamp.tar.gz docs/
+          echo "✅ Documentation backed up"
+        fi
+        
+        # 备份测试数据
+        if [ -d "tests" ]; then
+          tar -czf backup/tests-$timestamp.tar.gz tests/
+          echo "✅ Tests backed up"
+        fi
+        
+        # 创建备份清单
+        echo "Backup created at: $(date)" > backup/backup-manifest-$timestamp.txt
+        echo "Timestamp: $timestamp" >> backup/backup-manifest-$timestamp.txt
+        echo "Files:" >> backup/backup-manifest-$timestamp.txt
+        find backup -name "*$timestamp*" -type f | while read file; do
+          echo "  - $(basename "$file")" >> backup/backup-manifest-$timestamp.txt
+        done
+        
+        echo "Backup manifest created"
+    
+    - name: Backup database (if configured)
+      run: |
+        echo "Database backup skipped (no database configured)"
+        # 如果有数据库配置，可以在这里添加备份命令
+        # 例如: pg_dump, mysqldump, mongodump 等
+    
+    - name: Upload backup to GitHub
+      run: |
+        echo "Uploading backup to GitHub..."
+        
+        # 配置Git
+        git config --global user.email "github-actions@github.com"
+        git config --global user.name "GitHub Actions"
+        
+        # 添加备份文件
+        git add backup/
+        
+        # 检查是否有更改
+        if git diff --cached --quiet; then
+          echo "No changes to backup files"
+        else
+          git commit -m "Daily backup $(date +%Y-%m-%d)"
+          git push origin HEAD:${{ github.ref }}
+          echo "✅ Backup pushed to GitHub"
+        fi
+    
+    - name: Cleanup old backups
+      run: |
+        echo "Cleaning up old backups..."
+        
+        # 保留最近30天的备份
+        find backup -name "*.tar.gz" -mtime +30 -delete
+        find backup -name "*.txt" -mtime +30 -delete
+        find backup -name "*.log" -mtime +30 -delete
+        
+        echo "Old backups cleaned up"
+    
+    - name: Send backup notification
+      if: always()
+      run: |
+        if [ -n "${{ secrets.FEISHU_WEBHOOK_URL }}" ]; then
+          if [ "${{ job.status }}" = "success" ]; then
+            status="✅ 成功"
+            color="green"
+          else
+            status="❌ 失败"
+            color="red"
+          fi
+          
+          curl -X POST \
+            -H "Content-Type: application/json" \
+            -d '{
+              "msg_type": "interactive",
+              "card": {
+                "config": {
+                  "wide_screen_mode": true
+                },
+                "header": {
+                  "title": {
+                    "tag": "plain_text",
+                    "content": "💾 备份报告"
+                  },
+                  "template": "'"$color"'"
+                },
+                "elements": [
+                  {
+                    "tag": "div",
+                    "text": {
+                      "tag": "lark_md",
+                      "content": "**Feishu Daily Report Bot 每日备份**\n\n📅 时间: $(date '+%Y-%m-%d %H:%M:%S')\n📊 状态: '"$status"'\n💾 备份文件: $(find backup -name \"*.tar.gz\" -newer backup/backup-manifest-*.txt 2>/dev/null | wc -l)个\n🗑️ 清理文件: $(find backup -name \"*.tar.gz\" -mtime +30 2>/dev/null | wc -l)个"
+                    }
+                  }
+                ]
+              }
+            }' \
+            "${{ secrets.FEISHU_WEBHOOK_URL }}" || echo "Backup notification failed"
+        else
+          echo "Feishu webhook URL not configured"
+        fi

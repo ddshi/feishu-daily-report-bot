@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-04-21T17:48:02.827Z",
+  "checks": [
+    {
+      "name": "项目结构",
+      "result": {
+        "status": "✅",
+        "message": "项目结构完整"
+      }
+    },
+    {
+      "name": "Git仓库",
+      "result": {
+        "status": "⚠️",
+        "message": "Git仓库未配置远程，需要: git remote add origin <url>"
+      }
+    },
+    {
+      "name": "GitHub Actions",
+      "result": {
+        "status": "✅",
+        "message": "GitHub Actions配置完整 (3个工作流)"
+      }
+    },
+    {
+      "name": "部署配置",
+      "result": {
+        "status": "✅",
+        "message": "部署配置完整"
+      }
+    },
+    {
+      "name": "依赖配置",
+      "result": {
+        "status": "✅",
+        "message": "依赖配置完整"
+      }
+    },
+    {
+      "name": "项目文档",
+      "result": {
+        "status": "✅",
+        "message": "项目文档完整"
+      }
+    },
+    {
+      "name": "测试配置",
+      "result": {
+        "status": "✅",
+        "message": "测试文件存在"
+      }
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "warnings": 1,
+    "failed": 0,
+    "ready": true
+  }
+}
