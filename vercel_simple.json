@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "src/simple_main.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "15mb"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/src/simple_main.py"
+    }
+  ],
+  "env": {
+    "PYTHON_VERSION": "3.11",
+    "NODE_ENV": "production"
+  },
+  "functions": {
+    "src/simple_main.py": {
+      "maxDuration": 10,
+      "memory": 1024
+    }
+  },
+  "installCommand": "pip install -r requirements.txt",
+  "buildCommand": "echo 'Building Python application...'",
+  "outputDirectory": ".",
+  "framework": null,
+  "regions": ["sin1"],
+  "public": false
+}

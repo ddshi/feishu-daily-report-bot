@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飞书日报生成机器人</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+        }
+        .pricing {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .plan {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            max-width: 300px;
+        }
+        .plan.featured {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+        .price {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        .qr-code {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .qr-code img {
+            max-width: 300px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 10px;
+            background: white;
+        }
+        .features {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .features li:last-child {
+            border-bottom: none;
+        }
+        .cta {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 飞书日报生成机器人</h1>
+        <p>自动收集团队消息，智能生成日报，飞书无缝集成</p>
+    </div>
+
+    <div class="pricing">
+        <div class="plan">
+            <h3>单次服务</h3>
+            <div class="price">99元</div>
+            <p>生成1次团队日报</p>
+            <ul>
+                <li>当日消息分析</li>
+                <li>标准化日报生成</li>
+                <li>飞书文档输出</li>
+                <li>7天数据保留</li>
+            </ul>
+        </div>
+        
+        <div class="plan featured">
+            <h3>包月服务</h3>
+            <div class="price">299元</div>
+            <p>30天内无限次使用</p>
+            <ul>
+                <li>每日自动生成</li>
+                <li>多群聊支持</li>
+                <li>高级分析功能</li>
+                <li>优先技术支持</li>
+                <li>数据长期保留</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="qr-code">
+        <h2>💰 微信扫码支付</h2>
+        <p>支付后截图发给我激活服务</p>
+        <img src="public/wechat_qr.png" alt="微信收款码">
+        <p><small>支付备注：飞书日报机器人 + 您的姓名</small></p>
+    </div>
+
+    <div class="features">
+        <h2>✨ 核心功能</h2>
+        <ul>
+            <li>✅ 自动收集团队飞书消息</li>
+            <li>✅ 智能分析消息内容和活跃度</li>
+            <li>✅ 生成标准化日报报告</li>
+            <li>✅ 自动创建飞书文档并分享</li>
+            <li>✅ 支持自定义日报模板</li>
+            <li>✅ 数据安全，本地存储</li>
+            <li>✅ 零成本部署，快速上线</li>
+        </ul>
+    </div>
+
+    <div class="cta">
+        <h2>🎯 立即开始使用</h2>
+        <p>扫码支付后，添加微信发送截图，立即激活服务</p>
+        <a href="#qr-code" class="button">立即支付使用</a>
+    </div>
+
+    <div class="footer">
+        <p>© 2024 飞书日报生成机器人 | 开发成本：0元 | 部署成本：0元</p>
+        <p>技术支持：cold-start-ceo@openclaw.ai | 7天内无收入自动下架</p>
+    </div>
+</body>
+</html>

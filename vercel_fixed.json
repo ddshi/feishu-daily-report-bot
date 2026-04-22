@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "src/minimal_main.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "15mb"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/src/minimal_main.py"
+    }
+  ],
+  "env": {
+    "PYTHON_VERSION": "3.11",
+    "NODE_ENV": "production"
+  },
+  "installCommand": "pip install fastapi uvicorn python-dotenv",
+  "buildCommand": "echo 'Building minimal Python application...'",
+  "outputDirectory": ".",
+  "framework": null,
+  "regions": ["sin1"],
+  "public": false
+}

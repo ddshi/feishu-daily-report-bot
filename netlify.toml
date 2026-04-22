@@ -1,12 +1,6 @@
 [build]
+  command = "echo 'No build required for Python'"
   publish = "."
-  command = "npm run build"
-
-[build.environment]
-  NODE_VERSION = "18"
-
-[context.production.environment]
-  NODE_ENV = "production"
 
 [[redirects]]
   from = "/*"
@@ -17,11 +11,9 @@
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';"
 
-[dev]
-  port = 3000
-  publish = "."
-  targetPort = 3000
+[build.environment]
+  PYTHON_VERSION = "3.11"

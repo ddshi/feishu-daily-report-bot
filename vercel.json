@@ -2,7 +2,7 @@
   "version": 2,
   "builds": [
     {
-      "src": "src/main.py",
+      "src": "src/minimal_main.py",
       "use": "@vercel/python",
       "config": {
         "maxLambdaSize": "15mb"
@@ -12,21 +12,15 @@
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "/src/main.py"
+      "dest": "/src/minimal_main.py"
     }
   ],
   "env": {
     "PYTHON_VERSION": "3.11",
     "NODE_ENV": "production"
   },
-  "functions": {
-    "src/main.py": {
-      "maxDuration": 10,
-      "memory": 1024
-    }
-  },
-  "installCommand": "pip install -r requirements.txt",
-  "buildCommand": "echo 'Building Python application...'",
+  "installCommand": "pip install fastapi uvicorn python-dotenv",
+  "buildCommand": "echo 'Building minimal Python application...'",
   "outputDirectory": ".",
   "framework": null,
   "regions": ["sin1"],
